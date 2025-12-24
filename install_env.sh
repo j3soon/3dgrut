@@ -173,7 +173,7 @@ conda install -c conda-forge mesa-libgl-devel-cos7-x86_64 -y
 
 # Initialize git submodules and install Python requirements
 git submodule update --init --recursive
-pip install -r requirements.txt
-pip install -e .
+pip install -r requirements.txt --no-build-isolation
+pip install -e . --no-build-isolation
 
 echo "Setup completed successfully!"

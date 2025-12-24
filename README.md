@@ -115,13 +115,18 @@ Build the docker image:
 ```bash
 git clone --recursive https://github.com/nv-tlabs/3dgrut.git
 cd 3dgrut
-docker build . -t 3dgrut
+# docker build . -t 3dgrut
+docker build --build-arg CUDA_VERSION=12.8.1 -t j3soon/3dgrut:cuda128 .
+# or pull the pre-built image
+docker pull j3soon/3dgrut:cuda128
 ```
 
 Run it:
 ```bash
 xhost +local:root
-docker run -v --rm -it --gpus=all --net=host --ipc=host -v $PWD:/workspace --runtime=nvidia -e DISPLAY 3dgrut
+docker run -v --rm -it --gpus=all --net=host --ipc=host -v $PWD:/workspace --runtime=nvidia -e DISPLAY j3soon/3dgrut:cuda128
+# in the container, run:
+cp ~/.cache/torch_extensions/py311_cu128/lib3dgut_cc/lib3dgut_cc.so /workspace/threedgut_tracer/lib3dgut_cc.so
 ```
 > [!NOTE]
 > Remember to set DISPLAY environment variable if you are running on a remote server from command line.
